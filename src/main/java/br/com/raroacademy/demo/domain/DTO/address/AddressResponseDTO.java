@@ -1,19 +1,33 @@
 package br.com.raroacademy.demo.domain.DTO.address;
 
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Builder;
-import lombok.Data;
 
-@Data
 @Builder
-public class AddressResponseDTO {
+public record AddressResponseDTO(
 
-    private Long id;
-    private String street;
-    private String number;
-    private String complement;
-    private String neighborhood;
-    private String city;
-    private String state;
-    private String cep;
-    private String country;
+        @Schema(example = "1", description = "Address ID")
+        Long id,
+
+        @Schema(example = "30110-003", description = "Zip code")
+        String zipCode,
+
+        @Schema(example = "Rua dos Guajajaras", description = "Street name")
+        String street,
+
+        @Schema(example = "123", description = "Address number")
+        String number,
+
+        @Schema(example = "Apt 101", description = "Address complement (optional)")
+        String complement,
+
+        @Schema(example = "Centro", description = "Neighborhood")
+        String neighborhood,
+
+        @Schema(example = "Belo Horizonte", description = "City")
+        String city,
+
+        @Schema(example = "MG", description = "State (UF)")
+        String state
+) {
 }
